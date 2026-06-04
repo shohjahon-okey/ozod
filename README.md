@@ -1,24 +1,30 @@
-name: Generate Snake Animation
+name: Generate Snake
 
 on:
   schedule:
     - cron: "0 */12 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Generate Snake Animation
-        uses: Platane/snk@master
-        id: snake-gif
-        with:
-          github_user_name: shohjahon-okey
-          svg_out_path: dist/github-contribution-grid-snake.svg
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - name: Push Snake Animation to Output Branch
-        uses: crazy-max/ghaction-github-pages@v2.1.3
+      - name: Generate Snake Animation
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      - name: Push Snake to Output Branch
+        uses: crazy-max/ghaction-github-pages@v3.5.0
         with:
           target_branch: output
           build_dir: dist
